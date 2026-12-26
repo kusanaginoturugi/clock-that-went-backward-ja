@@ -69,7 +69,7 @@ button{{width:48px;height:44px;border:0;background:none;color:#f3e9e2;font:600 1
 button:focus-visible{{outline:2px solid var(--silver);outline-offset:-4px}}
 </style></head><body>
 <header>
-<div><h1>逆に<wbr>進んだ<wbr>時計</h1><p>エドワード・ペイジ・<wbr>ミッチェル<br>1881年<br><br>kusanagi<wbr>noturugi　訳<br>本邦初訳!?</p></div>
+<div><h1>逆に<wbr>進んだ<wbr>時計</h1><p>エドワード・ペイジ・<wbr>ミッチェル<br>1881年<br><br>kusanagi<wbr>noturugi　訳</p></div>
 <svg viewBox="0 0 230 330" role="img" aria-label="三時十五分で止まった、丈の高いオランダ時計">
 <path d="M22 330V92Q22 26 115 20Q208 26 208 92V330Z" fill="var(--edge)"/>
 <path d="M34 330V96Q34 38 115 32Q196 38 196 96V330Z" fill="#7a2831"/>
