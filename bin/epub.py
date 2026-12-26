@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,4 +96,31 @@ p{{margin:0;position:absolute;right:300px;top:330px;writing-mode:vertical-rl;fon
                     f'--screenshot={cover}', f'file://{tmp}/cover.html'], check=True, capture_output=True)
 subprocess.run([JAVA, '-cp', 'AozoraEpub3.jar', 'AozoraEpub3', '-enc', 'UTF-8', '-i', str(INI), '-c', str(cover),
                 '-of', '-d', str(out), str(txt)], cwd=TOOL, check=True)
-print(shutil.copy(txt.with_suffix('.epub'), ROOT / 'docs/clock-that-went-backward-ja.epub'))
+
+
+def link_notes(source, target, count):
+    """Copy the EPUB, linking each note mark in the text to its note and each note back to its mark."""
+    with zipfile.ZipFile(source) as old:
+        pages = {i.filename: old.read(i) for i in old.infolist()}
+        order = old.infolist()
+    names = [n for n in pages if re.search(r'/xhtml/\d+\.xhtml$', n)]
+    for i in range(1, count + 1):
+        n = kanji([str(i)])
+        mark, note = f'<span class="super">（注{n}）</span>', f'<p>（{n}）'
+        page = [k for k in names if mark in pages[k].decode()]
+        home = [k for k in names if note in pages[k].decode()]
+        if len(page) != 1 or len(home) != 1:
+            raise SystemExit(f'note {i}: marks on {page}, notes on {home}')
+        href = [Path(k[0]).name for k in (page, home)]
+        pages[page[0]] = pages[page[0]].decode().replace(
+            mark, f'<a id="r{i}" epub:type="noteref" href="{href[1]}#n{i}">{mark}</a>', 1).encode()
+        pages[home[0]] = pages[home[0]].decode().replace(
+            note, f'<p id="n{i}"><a href="{href[0]}#r{i}">（{n}）</a>', 1).encode()
+    with zipfile.ZipFile(target, 'w') as new:
+        for item in order:
+            new.writestr(item, pages[item.filename], item.compress_type)
+
+
+target = ROOT / 'docs/clock-that-went-backward-ja.epub'
+link_notes(txt.with_suffix('.epub'), target, len(notes))
+print(target)
