@@ -20,6 +20,7 @@ kusanaginoturugi　訳
 - 「!?」は、既訳を探したが見つからず、ないとも言い切れないため。
 - 下訳と注の下書きには AI（Claude）を使い、訳者が読んで直した。
 - 誤訳や誤りは、段落番号をそえて Issue で知らせてほしい。
+- 同じ作者の[『世界一有能な男』](https://github.com/kusanaginoturugi/ablest-man-in-the-world-ja)も訳した。
 
 ## 中身
 
